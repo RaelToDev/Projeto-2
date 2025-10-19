@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Banner Interativo: Economize Água e Energia</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#071027;
+      --accent:#00d4ff;
+      --accent-2:#7CFFB2;
+      --warm:#ffd166;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,var(--bg), #07122a 60%); color:#e6f0ff; display:flex; align-items:center; justify-content:center; height:100vh}
+
+    .banner{
+      width:920px; max-width:95%; border-radius:18px; padding:20px; background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow:0 10px 30px rgba(2,6,23,0.65); display:grid; grid-template-columns:1fr 360px; gap:18px; align-items:center;
+    }
+
+    /* Left column */
+    .left{padding:16px}
+    .headline{font-size:22px; font-weight:700; letter-spacing:0.2px; margin:0 0 8px}
+    .sub{color:var(--muted); margin:0 0 12px}
+
+    .meter{background:var(--card); border-radius:12px; padding:12px; display:flex; gap:12px; align-items:center}
+    .meter .droplet{width:76px; height:76px; background:linear-gradient(180deg,var(--accent), #1ea6d6); border-radius:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,212,255,0.14);}
+    .droplet svg{width:44px; height:44px; filter:drop-shadow(0 6px 12px rgba(0,212,255,0.12))}
+
+    .stats{flex:1}
+    .stat-row{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px}
+    .stat-label{color:var(--muted); font-size:13px}
+    .stat-value{font-weight:700}
+
+    .bar-wrap{background:linear-gradient(90deg,#082033, #071a2b); height:12px; border-radius:8px; overflow:hidden}
+    .bar{height:100%; width:40%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width 600ms cubic-bezier(.2,.9,.3,1)}
+
+    .tips{display:flex; gap:8px; margin-top:12px}
+    .tip{flex:1; background:var(--glass); padding:10px; border-radius:10px; font-size:13px}
+    .tip b{display:block; margin-bottom:6px}
+
+    /* Right column */
+    .right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03)); padding:14px; border-radius:12px}
+    .controls{display:flex; flex-direction:column; gap:10px}
+    label{font-size:13px; color:var(--muted)}
+    input[type=range]{width:100%}
+
+    .kpi{display:flex; gap:8px; margin-top:6px}
+    .kpi .card{flex:1; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02)); padding:10px; border-radius:10px; text-align:center}
+    .kpi .card .num{font-weight:800; font-size:18px}
+    .kpi .card .lbl{color:var(--muted); font-size:12px}
+
+    .cta{display:flex; gap:8px; margin-top:12px}
+    .btn{flex:1; padding:10px; border-radius:10px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#042028; font-weight:700; border:none; cursor:pointer}
+    .btn.secondary{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--warm)}
+
+    /* Decorative */
+    .waves{position:absolute; right:18px; top:12px; opacity:0.06; transform:scale(1.2)}
+
+    /* Responsive */
+    @media(max-width:820px){.banner{grid-template-columns:1fr;}
+      .right{order:2}
+    }
+
+    /* microanimations */
+    .sparkle{position:relative}
+    .sparkle::after{content:''; position:absolute; inset:auto 6px 6px auto; width:10px; height:10px; background:radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0)); border-radius:50%; transform:translateY(-6px) translateX(4px); opacity:0; animation:blink 3s infinite}
+    @keyframes blink{0%{opacity:0}10%{opacity:1; transform:translateY(0)}30%{opacity:0.2}100%{opacity:0}}
+
+  </style>
+</head>
+<body>
+  <div class="banner" role="region" aria-label="Banner de economia de água e energia">
+    <div class="left">
+      <h1 class="headline">Economize Água & Energia — pequenas atitudes, grande impacto 💧⚡</h1>
+      <p class="sub">Interaja com o painel ao lado para ver como simples mudanças reduzem seu consumo e sua conta.</p>
+
+      <div class="meter" aria-hidden="false">
+        <div class="droplet sparkle" title="Economia atual">
+          <!-- droplet icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2C12 2 6 8 6 12.5C6 16.6421 9.35786 20 13.5 20C17.6421 20 21 16.6421 21 12.5C21 8 15 2 15 2H12Z" fill="#FFFFFF" fill-opacity="0.18"/>
+            <path d="M12 3.2C12 3.2 7.2 8.5 7.2 12.5C7.2 15.5 9.95 18.3 13.5 18.3C17.05 18.3 19.8 15.5 19.8 12.5C19.8 8.5 15 3.2 15 3.2H12Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="stat-row">
+            <div class="stat-label">Economia estimada mensal</div>
+            <div class="stat-value" id="money">R$ 0,00</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Água reduzida</div>
+            <div class="stat-value" id="water">0 %</div>
+          </div>
+          <div class="bar-wrap" aria-hidden="true">
+            <div class="bar" id="bar" style="width:40%"></div>
+          </div>
+
+          <div class="tips">
+            <div class="tip"><b>Água:</b> Fechar a torneira ao escovar os dentes pode economizar até 6L/min.</div>
+            <div class="tip"><b>Energia:</b> Substituir lâmpadas por LED reduz consumo em até 80%.</div>
+            <div class="tip"><b>Calor:</b> Tomar duchas mais curtas economiza água e energia do aquecimento.</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:12px; color:var(--muted); font-size:13px">Compartilhe o banner: <strong style="color:var(--warm)">#EconomiaQueConta</strong></p>
+    </div>
+
+    <div class="right">
+      <div class="controls" role="form" aria-label="Controles de simulação">
+        <div>
+          <label for="shower">Duração do banho (min): <span id="minutes">10</span> min</label>
+          <input type="range" id="shower" min="1" max="30" value="10" />
+        </div>
+
+        <div>
+          <label for="led">% de lâmpadas substituídas por LED: <span id="ledPct">20</span>%</label>
+          <input type="range" id="led" min="0" max="100" value="20" />
+        </div>
+
+        <div>
+          <label for="reuse">Comportamento de reuso de água (0-100): <span id="reusePct">10</span>%</label>
+          <input type="range" id="reuse" min="0" max="100" value="10" />
+        </div>
+
+        <div class="kpi" aria-hidden="false">
+          <div class="card">
+            <div class="num" id="kwh">0 kWh</div>
+            <div class="lbl">Energia economizada</div>
+          </div>
+          <div class="card">
+            <div class="num" id="liters">0 L</div>
+            <div class="lbl">Água economizada</div>
+          </div>
+          <div class="card">
+            <div class="num" id="saved">R$ 0,00</div>
+            <div class="lbl">Estimativa</div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button class="btn" id="apply">Aplicar e simular</button>
+          <button class="btn secondary" id="tipsBtn">Dicas rápidas</button>
+        </div>
+
+      </div>
+
+      <div style="margin-top:12px; font-size:13px; color:var(--muted)">
+        <strong>Dica:</strong> clique em <em>Aplicar e simular</em> para ver os números atualizarem — é ótimo para apresentações educativas.
+      </div>
+    </div>
+
+    <!-- decorative waves -->
+    <svg class="waves" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0" stop-color="#00d4ff" stop-opacity="0.8"></stop>
+          <stop offset="1" stop-color="#7CFFB2" stop-opacity="0.6"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0 40 C40 10, 80 70, 120 40 C160 10, 200 70, 240 40" stroke="url(#g1)" stroke-width="6" fill="none" stroke-linecap="round"></path>
+    </svg>
+  </div>
+
+  <script>
+    // Simples lógica para simular economia
+    const shower = document.getElementById('shower');
+    const led = document.getElementById('led');
+    const reuse = document.getElementById('reuse');
+    const minutesLabel = document.getElementById('minutes');
+    const ledPct = document.getElementById('ledPct');
+    const reusePct = document.getElementById('reusePct');
+
+    const kwh = document.getElementById('kwh');
+    const liters = document.getElementById('liters');
+    const saved = document.getElementById('saved');
+    const money = document.getElementById('money');
+    const water = document.getElementById('water');
+    const bar = document.getElementById('bar');
+
+    // parâmetros base (valores exemplares para simulação)
+    const costPerKwh = 0.90; // R$ por kWh
+    const costPerLiter = 0.0035; // R$ por litro (exemplo)
+    const baseShowerFlow = 9; // litros por minuto (chuveiro comum)
+    const baseShowerMinutes = 10; // minutos padrão
+    const baseHouseholdKwh = 150; // consumo mensal padrão
+
+    function updateLabels(){
+      minutesLabel.textContent = shower.value;
+      ledPct.textContent = led.value;
+      reusePct.textContent = reuse.value;
+    }
+
+    function simulate(){
+      const minutes = Number(shower.value);
+      const ledShare = Number(led.value)/100;
+      const reuseShare = Number(reuse.value)/100;
+
+      // água economizada por tomar banhos mais curtos e por reuso
+      const baseLiters = baseShowerFlow * baseShowerMinutes * 30; // referência: consumo mensal do banho (30 dias)
+      const newLiters = baseShowerFlow * minutes * 30;
+      let litersSavedFromShower = Math.max(0, baseLiters - newLiters);
+
+      // reuso (ex: reutilizar água da máquina) aplica-se ao restante do consumo doméstico: estimativa simples
+      const otherHouseholdLiters = 5000; // litros por mês (exemplo)
+      const litersSavedFromReuse = otherHouseholdLiters * reuseShare;
+
+      const totalLitersSaved = Math.round(litersSavedFromShower + litersSavedFromReuse);
+
+      // energia economizada por LED
+      const ledsAverageKwhPerMonth = 15; // kWh estimado economizado se todas lâmpadas forem LED (exemplo)
+      const kwhSaved = Math.round(baseHouseholdKwh * ledShare * 0.15); // proporção conservadora
+
+      // valor economizado
+      const moneySaved = (kwhSaved * costPerKwh) + (totalLitersSaved * costPerLiter);
+
+      // atualizar UI
+      kwh.textContent = kwhSaved + ' kWh';
+      liters.textContent = totalLitersSaved.toLocaleString() + ' L';
+      saved.textContent = 'R$ ' + moneySaved.toFixed(2);
+      money.textContent = 'R$ ' + moneySaved.toFixed(2);
+
+      // barra visual e percentuais
+      const percent = Math.min(100, Math.round((kwhSaved / baseHouseholdKwh * 60) + (totalLitersSaved / 10000 * 40)) );
+      water.textContent = percent + ' %';
+      bar.style.width = (30 + percent * 0.6) + '%';
+    }
+
+    // eventos
+    [shower, led, reuse].forEach(el => el.addEventListener('input', ()=>{ updateLabels(); }));
+    document.getElementById('apply').addEventListener('click', ()=>{ simulate();
+      // simples micro-feedback
+      document.getElementById('apply').textContent = 'Simulado! ✅';
+      setTimeout(()=> document.getElementById('apply').textContent = 'Aplicar e simular', 1800);
+    });
+
+    document.getElementById('tipsBtn').addEventListener('click', ()=>{
+      alert('Dicas rápidas:\n• Reduza 2 min no banho = muita água economizada\n• Troque lâmpadas por LED aos poucos\n• Reaproveite água da máquina para lavar a calçada\n• Desligue equipamentos em stand-by');
+    });
+
+    // inicializa
+    updateLabels();
+    simulate();
+  </script>
+</body>
+</html>
